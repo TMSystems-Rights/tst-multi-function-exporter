@@ -1,4 +1,12 @@
 <!doctype html>
+<!-- ============================================== -->
+<!-- ポップアップのエクスポートとビューアのボタンを並べる -->
+<!-- ============================================== -->
+
+<!--
+  ボタンの文言の設定と、background.js への依頼は popup.js が行う
+  このファイルには、ボタンの骨格と、ポップアップだけで使うスタイルを置く
+-->
 <html>
 	<head>
 		<meta charset="UTF-8" />
@@ -25,9 +33,9 @@
 	</head>
 	<body>
 		<h1 data-i18n="viewerTitle"></h1>
-		<button id="exportJsonBtn" data-i18n="popupJsonButton"></button>
-		<button id="exportTsvBtn" data-i18n="popupTsvButton"></button>
-		<button id="openViewerBtn" data-i18n="popupViewerButton"></button>
+		<button id="tmsTmfeExportJsonBtn" data-i18n="popupJsonButton"></button>
+		<button id="tmsTmfeExportTsvBtn" data-i18n="popupTsvButton"></button>
+		<button id="tmsTmfeOpenViewerBtn" data-i18n="popupViewerButton"></button>
 		<script src="/common/common.js"></script>
 		<script src="/popup/popup.js"></script>
 	</body>

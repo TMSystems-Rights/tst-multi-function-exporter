@@ -1,31 +1,37 @@
-import globals from 'globals';
-import js from '@eslint/js';
+/**
+ * @file TST多機能エクスポーター - ESLint の設定
+ * @description
+ * src 配下の拡張機能のスクリプト（.js）へ当てる、構文・整形・JSDoc のルール
+ */
+
+import GLOBALS from 'globals';
+import JS from '@eslint/js';
 // ★★★ JSDocプラグインをインポート ★★★
-import jsdoc from 'eslint-plugin-jsdoc';
+import JSDOC from 'eslint-plugin-jsdoc';
 // ★★★ 変数代入の"="の位置を揃えることができる ★★★
-import alignAssignments from '@tms/eslint-plugin-align-assignments';
+import ALIGN_ASSIGNMENTS from '@tms/eslint-plugin-align-assignments';
 
 export default [
-	// =========================================================================
-	// ブロック1: 一般的なJavaScriptファイル (.js) のための設定
-	// =========================================================================
+	// ==============================================
+	// ブロック1: 一般的な JavaScript ファイル（.js）の設定
+	// ==============================================
 	{
 		// .js ファイルに適用
 		files: ['**/*.js'],
 
 		// ★★★ 2. JSDocプラグインを登録 ★★★
 		plugins: {
-			jsdoc: jsdoc, // ★★★ JSDocプラグインを登録 ★★★
-			'align-assignments': alignAssignments // 位置調整（'=' 担当のみ）
+			jsdoc: JSDOC, // ★★★ JSDocプラグインを登録 ★★★
+			'align-assignments': ALIGN_ASSIGNMENTS // 位置調整（'=' 担当のみ）
 		},
 
 		languageOptions: {
 			ecmaVersion: 2020,
 			globals: {
 				// ブラウザとjQueryの標準グローバル変数を読み込む
-				...globals.browser,
-				...globals.jquery,
-				...globals.webextensions, // WebExtension用のグローバル定義
+				...GLOBALS.browser,
+				...GLOBALS.jquery,
+				...GLOBALS.webextensions, // WebExtension用のグローバル定義
 
 				// 独自に追加するグローバル変数を定義
 				downloadTSV: 'readonly'
@@ -34,7 +40,7 @@ export default [
 
 		rules: {
 			// ここには、共通ライブラリに適用したい基本的なルールのみを記述
-			...js.configs.recommended.rules,
+			...JS.configs.recommended.rules,
 
 			// var禁止
 			'no-var': 'error',
@@ -70,8 +76,8 @@ export default [
 			'no-proto': 'error',
 			// JSDocの記述必須
 			// ※ただし、function definition（一般的なfunction Hoge(){}スタイル）に対しては有効に機能するが、
-			// method definition（WPのコーディングルールで採用している関数定義スタイル）に対しては効かない模様。
-			// なので一応定義はしておくが、効果はない。
+			// method definition（WPのコーディングルールで採用している関数定義スタイル）に対しては効かない模様
+			// なので一応定義はしておくが、効果はない
 
 			// 'require-jsdoc' から 'jsdoc/require-jsdoc' に変更
 			'jsdoc/require-jsdoc': 'error',
@@ -82,9 +88,9 @@ export default [
 			semi: ['error', 'always'], // ステートメントの末尾にセミコロンを書くか書かないかを一貫させるルール
 			'semi-spacing': ['error', { after: true, before: false }], // セミコロン前後の空白を一貫させるルール
 			'semi-style': ['error', 'last'], // セミコロンを行末に書くか、次の文 (Statement) の行頭に書くかを一貫させるルール
-			'no-extra-semi': 'error', // 余分なセミコロンを禁止するルール。余分なセミコロンには、空文 (EmptyStatement) と空クラスメンバ (Empty ClassElement) がある。
-			'no-unexpected-multiline': 'error', // 意図に反して2つの文が接続された箇所を警告するルール。セミコロンを書かないスタイルでの ASI による落とし穴を警告できる。
-			'no-unreachable': 'error', // 到達できない文を警告するルールです。セミコロンを常に書くスタイルでの ASI による落とし穴を警告できる。
+			'no-extra-semi': 'error', // 余分なセミコロンを禁止するルール。余分なセミコロンには、空文 (EmptyStatement) と空クラスメンバ (Empty ClassElement) がある
+			'no-unexpected-multiline': 'error', // 意図に反して2つの文が接続された箇所を警告するルール。セミコロンを書かないスタイルでの ASI による落とし穴を警告できる
+			'no-unreachable': 'error', // 到達できない文を警告するルールです。セミコロンを常に書くスタイルでの ASI による落とし穴を警告できる
 			// 不規則な空白に関するルール
 			'no-irregular-whitespace': [
 				'error',
@@ -99,19 +105,19 @@ export default [
 			// ★★★ no-undef ルールにグローバル変数を教える ★★★
 			'no-undef': ['error', { typeof: true }],
 
-			// ============================================
-			// ★★★ ここから変数代入演算子"="の桁揃えに関するルールを追加 ★★★
-			// ============================================
+			// ==============================================
+			// 変数代入演算子「=」の桁揃えのルール
+			// ==============================================
 			'align-assignments/align-assignments': 'error',
 
-			// ============================================
-			// ★★★ 基本的な整形ルール（prettierが担っていた部分をESLintで対応） ★★★
-			// ============================================
+			// ==============================================
+			// 基本的な整形ルール（prettier が担っていた部分）
+			// ==============================================
 
 			// --- インデントのルール ---
-			// 'tab' を指定し、タブ文字でのインデントを強制します。
-			// Switch文のcaseもインデントする設定です。
-			'indent': ['error', 'tab', { 'SwitchCase': 1 }],
+			// 'tab' を指定し、タブ文字でのインデントを強制します
+			// Switch文のcaseもインデントする設定です
+			indent: ['error', 'tab', { SwitchCase: 1 }],
 
 			// --- 波括弧のスタイル ---
 			// 'stroustrup' スタイルは、if文などで波括弧を改行し、
@@ -131,17 +137,20 @@ export default [
 			'comma-spacing': 'off',
 
 			// キーワード(if, forなど)の前後にスペースを入れる
-			'keyword-spacing': ['error', { 'before': true, 'after': true }],
+			'keyword-spacing': ['error', { before: true, after: true }],
 
 			// ブロックの前にスペースを入れる
 			'space-before-blocks': 'error',
 
 			// 関数の()の前にスペースを入れる（無名関数やアロー関数のみ）
-			'space-before-function-paren': ['error', {
-				'anonymous': 'always',
-				'named': 'never',
-				'asyncArrow': 'always'
-			}],
+			'space-before-function-paren': [
+				'error',
+				{
+					anonymous: 'always',
+					named: 'never',
+					asyncArrow: 'always'
+				}
+			]
 		}
 	}
 ];

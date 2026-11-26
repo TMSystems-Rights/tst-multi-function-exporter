@@ -1,6 +1,13 @@
-/* global TmCommon */
+/**
+ * @file TST多機能エクスポーター - placeholder.js
+ * @description
+ * 拡張機能から直接開けない about: の URL のタブを復元したときに、代わりに出すページ
+ * 元の URL とタイトルを表示し、URL をコピーできるようにする
+ */
 
-const TmPlaceholder = {
+/* global TMS_TMFE_COMMON */
+
+const TMS_TMFE_PLACEHOLDER = {
 
 	/**
 	 * DOM要素の参照を保持するオブジェクト
@@ -11,12 +18,12 @@ const TmPlaceholder = {
 		copyBtn: null,
 
 		/**
-		 * プレースホルダ画面で使用するDOM要素の参照を初期化する。
+		 * プレースホルダ画面で使用するDOM要素の参照を初期化する
 		 */
-		init: function () {
-			this.title   = document.getElementById('title');
-			this.urlLink = document.getElementById('url-link');
-			this.copyBtn = document.getElementById('copy-btn');
+		Init: function () {
+			this.title   = document.getElementById('tmsTmfeTitle');
+			this.urlLink = document.getElementById('tmsTmfeUrlLink');
+			this.copyBtn = document.getElementById('tmsTmfeCopyBtn');
 		}
 	},
 
@@ -35,19 +42,23 @@ const TmPlaceholder = {
 		/**
 		 * 「URLをコピー」ボタンがクリックされたときの処理
 		 */
-		handleCopyClick: function () {
-			const E = TmPlaceholder.Elements;
-			const S = TmPlaceholder.State;
+		HandleCopyClick: function () {
+			// 画面の要素の参照
+			const E = TMS_TMFE_PLACEHOLDER.Elements;
+			// ページの状態
+			const S = TMS_TMFE_PLACEHOLDER.State;
 
-			// 表示用に復元した元URLをコピーし、成功時だけ一時的な完了表示へ切り替える。
+			// 表示用に復元した元URLをコピーし、成功時だけ一時的な完了表示へ切り替える
 			navigator.clipboard.writeText(S.originalUrl).then(() => {
-				const copiedMsg = TmCommon.Funcs.GetMsg('placeholderCopyButtonCopied');
-				const copyMsg   = TmCommon.Funcs.GetMsg('placeholderCopyButton');
+				// コピーした直後に一時的に出す文言
+				const COPIED_MSG = TMS_TMFE_COMMON.Funcs.GetMsg('placeholderCopyButtonCopied');
+				// 元に戻すときのボタンの文言
+				const COPY_MSG   = TMS_TMFE_COMMON.Funcs.GetMsg('placeholderCopyButton');
 
-				E.copyBtn.textContent = copiedMsg;
+				E.copyBtn.textContent = COPIED_MSG;
 				E.copyBtn.disabled    = true;
 				setTimeout(() => {
-					E.copyBtn.textContent = copyMsg;
+					E.copyBtn.textContent = COPY_MSG;
 					E.copyBtn.disabled    = false;
 				}, 2000);
 			}).catch(err => {
@@ -63,35 +74,25 @@ const TmPlaceholder = {
 		/**
 		 * ページの初期化を実行するメイン関数
 		 */
-		run: function () {
-			// ★★★ [デバッグコード追加] ★★★
-			try {
-				const uiLang = browser.i18n.getUILanguage();
-				console.log('Current UI Language:', uiLang);
-				const testMsg = browser.i18n.getMessage('placeholderTitle');
-				console.log('Message for "placeholderTitle":', testMsg);
-			} catch (e) {
-				console.error('i18n debug error:', e);
-			}
-			// ★★★ [デバッグコードここまで] ★★★
-
-			TmPlaceholder.Elements.init();
-			TmCommon.Funcs.SetDocumentLocale(); // ★★★ 国際化処理を呼び出し ★★★
-			this.getUrlParams();
-			this.updateUI();
-			this.setupEventListeners();
+		Run: function () {
+			TMS_TMFE_PLACEHOLDER.Elements.Init();
+			TMS_TMFE_COMMON.Funcs.SetDocumentLocale(); // ★★★ 国際化処理を呼び出し ★★★
+			this.GetUrlParams();
+			this.UpdateUI();
+			this.SetupEventListeners();
 		},
 
 		/**
 		 * URLのクエリパラメータから元のURLとタイトルを取得し、Stateに保存する
 		 */
-		getUrlParams: function () {
-			const S = TmPlaceholder.State;
+		GetUrlParams: function () {
+			// ページの状態
+			const S = TMS_TMFE_PLACEHOLDER.State;
 			try {
-				// background.jsがabout: URLと保存時タイトルを埋め込んだクエリを表示用Stateへ戻す。
-				const params    = new URLSearchParams(window.location.search);
-				S.originalUrl   = decodeURIComponent(params.get('url') || '');
-				S.originalTitle = decodeURIComponent(params.get('title') || 'タイトルなし');
+				// background.jsがabout: URLと保存時タイトルを埋め込んだクエリを表示用Stateへ戻す
+				const PARAMS    = new URLSearchParams(window.location.search);
+				S.originalUrl   = decodeURIComponent(PARAMS.get('url') || '');
+				S.originalTitle = decodeURIComponent(PARAMS.get('title') || 'タイトルなし');
 
 			} catch (e) {
 				console.error('URLパラメータの解析に失敗しました:', e);
@@ -103,11 +104,13 @@ const TmPlaceholder = {
 		/**
 		 * 取得した情報でUIを更新する
 		 */
-		updateUI: function () {
-			const E = TmPlaceholder.Elements;
-			const S = TmPlaceholder.State;
+		UpdateUI: function () {
+			// 画面の要素の参照
+			const E = TMS_TMFE_PLACEHOLDER.Elements;
+			// ページの状態
+			const S = TMS_TMFE_PLACEHOLDER.State;
 
-			// SetDocumentLocaleが設定した固定ページ名を残し、復元対象のタイトルだけを追記する。
+			// SetDocumentLocaleが設定した固定ページ名を残し、復元対象のタイトルだけを追記する
 			document.title       += `: ${S.originalTitle}`; // 「復元情報: 元のタイトル」のようにする
 			E.title.textContent   = S.originalTitle;
 			E.urlLink.textContent = S.originalUrl;
@@ -117,21 +120,22 @@ const TmPlaceholder = {
 		/**
 		 * イベントリスナーを設定する
 		 */
-		setupEventListeners: function () {
-			const E = TmPlaceholder.Elements;
-			E.copyBtn.addEventListener('click', TmPlaceholder.Handlers.handleCopyClick);
+		SetupEventListeners: function () {
+			// 画面の要素の参照
+			const E = TMS_TMFE_PLACEHOLDER.Elements;
+			E.copyBtn.addEventListener('click', TMS_TMFE_PLACEHOLDER.Handlers.HandleCopyClick);
 		}
 	}
 };
 
 
 document.addEventListener('DOMContentLoaded', () => {
-	TmPlaceholder.Init.run();
+	TMS_TMFE_PLACEHOLDER.Init.Run();
 });
 
 // 意図しない変更を防ぐためにシールor凍結
-Object.seal(TmPlaceholder.Elements);
-Object.seal(TmPlaceholder.State);
-Object.freeze(TmPlaceholder.Handlers);
-Object.freeze(TmPlaceholder.Init);
-Object.freeze(TmPlaceholder);
+Object.seal(TMS_TMFE_PLACEHOLDER.Elements);
+Object.seal(TMS_TMFE_PLACEHOLDER.State);
+Object.freeze(TMS_TMFE_PLACEHOLDER.Handlers);
+Object.freeze(TMS_TMFE_PLACEHOLDER.Init);
+Object.freeze(TMS_TMFE_PLACEHOLDER);

@@ -1,4 +1,12 @@
 <!doctype html>
+<!-- ============================================== -->
+<!-- 復元した about: のタブの元の URL とタイトルを表示する -->
+<!-- ============================================== -->
+
+<!--
+  元の URL とタイトルの取得、表示文言の設定、URL のコピーは placeholder.js が行う
+  このファイルには、表示の骨格と、このページだけで使うスタイルを置く
+-->
 <html>
 	<head>
 		<meta charset="UTF-8" />
@@ -16,16 +24,16 @@
 				padding: 0.2em 0.4em;
 				border-radius: 3px;
 			}
-			.url-container {
+			.tms-tmfe-url-container {
 				margin-top: 1em;
 			}
 		</style>
 	</head>
 	<body>
-		<h1 id="title"></h1>
-		<div class="url-container">
-			<code><a id="url-link"></a></code>
-			<button id="copy-btn" data-i18n="placeholderCopyButton"></button>
+		<h1 id="tmsTmfeTitle"></h1>
+		<div class="tms-tmfe-url-container">
+			<code><a id="tmsTmfeUrlLink"></a></code>
+			<button id="tmsTmfeCopyBtn" data-i18n="placeholderCopyButton"></button>
 		</div>
 		<p data-i18n="placeholderDescription"></p>
 

@@ -1,4 +1,12 @@
 <!doctype html>
+<!-- ============================================== -->
+<!-- タブのツリーを表示し、並べ替えと復元を受け付ける -->
+<!-- ============================================== -->
+
+<!--
+  ツリーの取得と描画、モードの切り替え、右クリックメニューの操作は viewer.js が行う
+  このファイルには、ヘッダの操作部品、ツリーの入れ物、読み込み中の表示の骨格を置く
+-->
 <html>
 	<head>
 		<meta charset="UTF-8" />
@@ -7,11 +15,11 @@
 		<link rel="stylesheet" href="/viewer/viewer.css" />
 	</head>
 	<body>
-		<header id="viewer-header">
+		<header id="tmsTmfeViewerHeader">
 			<h1 data-i18n="viewerTitle"></h1>
-			<div class="controls">
+			<div class="tms-tmfe-controls">
 				<!-- モード選択ラジオボタン -->
-				<div id="mode-selector">
+				<div id="tmsTmfeModeSelector">
 					<label
 						><input type="radio" name="view-mode" value="browse" checked />
 						<span data-i18n="viewerModeBrowse"></span>
@@ -21,32 +29,32 @@
 						<span data-i18n="viewerModeSort"></span>
 					</label>
 				</div>
-				<button id="refreshBtn" data-i18n="viewerRefreshButton"></button>
-				<button id="expandAll" data-i18n="viewerExpandAllButton"></button>
-				<button id="collapseAll" data-i18n="viewerCollapseAllButton"></button>
-				<button id="restoreBtn" data-i18n="popupRestoreButton"></button>
-				<input type="file" id="file-input" accept=".json" style="display: none" />
+				<button id="tmsTmfeRefreshBtn" data-i18n="viewerRefreshButton"></button>
+				<button id="tmsTmfeExpandAll" data-i18n="viewerExpandAllButton"></button>
+				<button id="tmsTmfeCollapseAll" data-i18n="viewerCollapseAllButton"></button>
+				<button id="tmsTmfeRestoreBtn" data-i18n="popupRestoreButton"></button>
+				<input type="file" id="tmsTmfeFileInput" accept=".json" style="display: none" />
 			</div>
 		</header>
-		<div id="tree-container">
+		<div id="tmsTmfeTreeContainer">
 			<!-- ここにメッセージが表示される必要はなくなった -->
 			<!-- <p data-i18n="viewerLoading"></p> -->
 		</div>
 
-		<div id="loading-mask" class="loading-mask">
+		<div id="tmsTmfeLoadingMask" class="tms-tmfe-loading-mask">
 			<!-- 通常読み込み時に表示するメッセージとスピナーを格納するコンテナ -->
-			<div class="loading-content">
+			<div class="tms-tmfe-loading-content">
 				<!-- ローディングメッセージ用のpタグ -->
-				<p id="loading-text"></p>
+				<p id="tmsTmfeLoadingText"></p>
 				<!-- スピナー -->
-				<div id="spinner" class="spinner"></div>
+				<div id="tmsTmfeSpinner" class="tms-tmfe-spinner"></div>
 			</div>
 
 			<!-- タブ復元時に表示するプログレスバー -->
-			<div id="progress-container">
-				<p id="progress-text"></p>
-				<div id="progress-bar-wrapper">
-					<div id="progress-bar"></div>
+			<div id="tmsTmfeProgressContainer">
+				<p id="tmsTmfeProgressText"></p>
+				<div id="tmsTmfeProgressBarWrapper">
+					<div id="tmsTmfeProgressBar"></div>
 				</div>
 			</div>
 		</div>
