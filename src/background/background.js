@@ -6,7 +6,7 @@
  * メモリ負荷を最小限に抑え、究極の安定性を実現する
  */
 
-/* global TMS_TMFE_COMMON */
+/* global TMS_TMFE_COMMON, DeepFreeze */
 
 const TMS_TMFE_BACKGROUND = {
 
@@ -1184,23 +1184,7 @@ browser.runtime.onMessage.addListener((message, sender, _sendResponse) => { // s
 });
 
 
-/**
- * オブジェクトを再帰的に（深く）凍結するヘルパー関数
- * @param {object} object 凍結したいオブジェクト
- * @returns {object} 凍結されたオブジェクト
- */
-function DeepFreeze(object) {
-	// null、オブジェクト以外、凍結済みの値は、そのまま返す
-	if (object === null || typeof object !== 'object' || Object.isFrozen(object)) {
-		return object;
-	}
-	for (const KEY of Object.keys(object)) {
-		DeepFreeze(object[KEY]);
-	}
-	return Object.freeze(object);
-}
-
-// 意図しない変更を防ぐために、定数とヘルパー関数を凍結
+// 意図しない変更を防ぐために、定数とヘルパー関数を凍結（DeepFreeze は common.js の関数。manifest.json で先に読み込む）
 DeepFreeze(TMS_TMFE_BACKGROUND.Const);
 DeepFreeze(TMS_TMFE_BACKGROUND.Helpers);
 

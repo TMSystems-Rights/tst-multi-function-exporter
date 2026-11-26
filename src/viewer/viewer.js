@@ -155,10 +155,8 @@ const TMS_TMFE_VIEWER = {
 
 			// 閲覧モードでは、削除だけを出す
 			if (MODE === 'browse') {
-				// ピン留めタブは誤操作時の影響が大きいため、ビューアからの削除対象にしない
-				if (TAB_ID !== 'pinned') {
-					MENU.appendChild(TMS_TMFE_VIEWER.UI.ContextMenu.CreateDeleteMenuItem(TAB_TEXT, TAB_ID));
-				}
+				// ピン留めタブも含め、右クリックしたタブを削除の対象にする
+				MENU.appendChild(TMS_TMFE_VIEWER.UI.ContextMenu.CreateDeleteMenuItem(TAB_TEXT, TAB_ID));
 				// 並べ替えモードでは、並べ替えと削除を出す
 			} else if (MODE === 'sort') {
 				// 3. ソート対象グループを特定する
@@ -192,9 +190,7 @@ const TMS_TMFE_VIEWER = {
 				}
 
 				// 削除メニューは、クリックされたタブ自身を対象に追加
-				if (TAB_ID !== 'pinned') {
-					MENU.appendChild(TMS_TMFE_VIEWER.UI.ContextMenu.CreateDeleteMenuItem(TAB_TEXT, TAB_ID));
-				}
+				MENU.appendChild(TMS_TMFE_VIEWER.UI.ContextMenu.CreateDeleteMenuItem(TAB_TEXT, TAB_ID));
 			}
 
 			// メニューに項目が 1 つ以上あるときだけ出す
@@ -708,8 +704,8 @@ const TMS_TMFE_VIEWER = {
 						// この行のリンク
 						const LINK = CHILD_LI.querySelector(':scope > .tms-tmfe-li-content a');
 						// ピン留めタブは通常タブと配置領域が異なるため、タイトルソートから除外する
-						// 旧データの'pinned'疑似IDと現在のCSSクラスの両方を確認して互換性を保つ
-						if (LINK && LINK.dataset.tabId && LINK.dataset.tabId !== 'pinned' && !CHILD_LI.classList.contains('tms-tmfe-pinned-tab')) {
+						// タブ ID の分かるリンクがあり、かつピン留めの class が付いていない行だけを並べ替えの対象にする
+						if (LINK && LINK.dataset.tabId && !CHILD_LI.classList.contains('tms-tmfe-pinned-tab')) {
 							CHILDREN_INFO.push({
 								id: parseInt(LINK.dataset.tabId, 10),
 								title: (LINK.textContent || '').trim().toLowerCase()
